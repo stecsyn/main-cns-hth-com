@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stecsyn.github.io/main-cns-hth-com/sitemap.xml

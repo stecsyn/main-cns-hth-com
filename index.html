@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>hth · 一个稳定的页面入口说明</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f0f2f5;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2a3a;
+      line-height: 1.6;
+      padding: 2rem 1.2rem;
+    }
+
+    .page-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* hero 区 — 稳定、干净 */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 3rem 2.2rem 2.8rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0,0,0,0.02);
+      border: 1px solid #e6e9ed;
+      margin-bottom: 2.2rem;
+      transition: box-shadow 0.15s;
+    }
+
+    .hero-card h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #10161e;
+    }
+
+    .hero-card .sub {
+      font-size: 1.15rem;
+      color: #4a576a;
+      max-width: 70%;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #f0f4fe;
+      border-radius: 40px;
+      padding: 0.5rem 1.4rem;
+      font-size: 0.9rem;
+      color: #2b4a7a;
+      border: 1px solid #d4e0f0;
+      margin-top: 0.6rem;
+    }
+
+    /* 分区卡片 — 浅灰底 + 细边柔和阴影 */
+    .section-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0,0,0,0.03);
+      border: 1px solid #e3e7ed;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      margin-bottom: 1.2rem;
+      color: #17212b;
+      border-left: 4px solid #9eb9d4;
+      padding-left: 1rem;
+    }
+
+    .section-card p, .section-card li {
+      color: #2f3e52;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-card ul {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+
+    .section-card li {
+      padding-left: 1.6rem;
+      position: relative;
+    }
+
+    .section-card li::before {
+      content: "—";
+      position: absolute;
+      left: 0.2rem;
+      color: #7b93ad;
+    }
+
+    .flex-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      margin-top: 1rem;
+    }
+
+    .advantage-item {
+      flex: 1 1 200px;
+      background: #f7f9fc;
+      border-radius: 20px;
+      padding: 1.4rem 1.2rem;
+      border: 1px solid #e8ecf2;
+      transition: background 0.1s;
+    }
+
+    .advantage-item strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: #172836;
+    }
+
+    .advantage-item span {
+      font-size: 0.95rem;
+      color: #3f5068;
+    }
+
+    /* FAQ 摘要 */
+    .faq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: #f8faff;
+      border-radius: 18px;
+      border: 1px solid #dee4ee;
+      padding: 1rem 1.4rem;
+    }
+
+    .faq-item .q {
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: #1d2b3c;
+    }
+
+    .faq-item .a {
+      font-size: 0.95rem;
+      color: #42536b;
+    }
+
+    .footer-note {
+      margin-top: 2.8rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6e7f96;
+      border-top: 1px solid #e0e4eb;
+      padding-top: 2rem;
+      line-height: 1.7;
+    }
+
+    .footer-note a {
+      color: #2b4a7a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      font-weight: 450;
+    }
+
+    .footer-note a:hover {
+      border-bottom: 1px solid #2b4a7a;
+    }
+
+    .inline-link {
+      color: #2b4a7a;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px solid #cbdae9;
+      transition: border-color 0.15s;
+    }
+
+    .inline-link:hover {
+      border-bottom-color: #2b4a7a;
+    }
+
+    /* 响应式 */
+    @media (max-width: 540px) {
+      body { padding: 1.2rem 0.9rem; }
+      .hero-card { padding: 2rem 1.4rem; }
+      .hero-card h1 { font-size: 2rem; }
+      .hero-card .sub { max-width: 100%; }
+      .section-card { padding: 1.6rem 1.2rem; }
+      .flex-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- hero 区 -->
+  <div class="hero-card">
+    <h1>从稳定入口开始<br>页面就是说明本身</h1>
+    <div class="sub">
+      一个干净的页面，一段克制的介绍。你不需要费力寻找，<a href="https://main-cns-hth.com" class="inline-link">hth</a> 就在这里，结构清晰、指向直接。
+    </div>
+    <div class="hero-tag">落地页 · 浅灰背景 · 分区卡片</div>
+  </div>
+
+  <!-- 优势区：为什么说稳定 — 卡片网格 -->
+  <div class="section-card">
+    <h2>为什么说它是一个稳定的入口</h2>
+    <div class="flex-grid">
+      <div class="advantage-item">
+        <strong>直接的路径</strong>
+        <span>页面减少跳转与干扰。链接本身即是目的地，不堆积中间页。</span>
+      </div>
+      <div class="advantage-item">
+        <strong>克制的说明</strong>
+        <span>只陈述必要内容：结构、位置与特点，不夸大也不模糊。</span>
+      </div>
+      <div class="advantage-item">
+        <strong>一致的访问体验</strong>
+        <span>即使在不同设备上，页面布局、卡片间距和字体都保持可读与稳定。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 说明区：从页面说明的角度展开 -->
+  <div class="section-card">
+    <h2>这个页面在说明什么</h2>
+    <p>
+      一个落地页的核心不是炫技，而是告诉访问者：<strong>你在哪里、这里提供什么、下一步可以做什么</strong>。
+      此次设计采用浅灰背景配合分区卡片，细边框和柔和阴影让信息区域自然区隔，没有多余的视觉噪音。
+    </p>
+    <p>
+      你正在读的正是这样一个页面：它把 <a href="https://main-cns-hth.com" class="inline-link">hth</a> 放在句子里，放在段落的自然停顿处，而不是单独叫你去点击。这种嵌入式的链接方式，让入口变得像字词一样平常，但始终保持可到达。
+    </p>
+    <ul>
+      <li>hero 区域概括主题，不堆叠关键词</li>
+      <li>优势区用三块卡片解释“稳定的入口”具体指什么</li>
+      <li>FAQ 摘要回答常见疑问，但保持简短</li>
+    </ul>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="section-card">
+    <h2>常见疑问 · 摘要</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="q">这个页面与网站是什么关系？</div>
+        <div class="a">它是一个独立的介绍入口，指向 <a href="https://main-cns-hth.com" class="inline-link">hth</a> 网站。页面本身承担说明功能，不替代主站。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">链接为什么要放在句子里？</div>
+        <div class="a">为了降低入口的突兀感。在自然叙述中嵌入链接，阅读节奏不会被打断，同时保留了访问路径。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">为什么强调“稳定入口”？</div>
+        <div class="a">因为页面结构简单、链接直接、不依赖外部组件。无论网络状况或设备环境，核心内容与链接都可正常访问。</div>
+      </div>
+    </div>
+    <p style="margin-top: 1.4rem; font-size: 0.95rem; color: #3f5068;">
+      如果你觉得信息足够，可以直接通过上述任意链接前往 <a href="https://main-cns-hth.com" class="inline-link">hth</a>。或者继续往下浏览底部的补充说明。
+    </p>
+  </div>
+
+  <!-- 底部链接 + 叙述收尾 -->
+  <div class="footer-note">
+    <p>
+      这篇介绍页使用落地页结构：hero 区、优势区、说明区、FAQ 摘要与底部链接。<br>
+      核心链接指向 <a href="https://main-cns-hth.com">hth</a> —— 直接、稳定、没有多余的修饰词。
+    </p>
+    <p style="margin-top: 0.8rem; font-size: 0.85rem; color: #8595aa;">
+      浅灰背景 · 细边框 · 柔和阴影 · 自然叙述<br>
+      内容方向：从稳定入口和页面说明的角度展开
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
